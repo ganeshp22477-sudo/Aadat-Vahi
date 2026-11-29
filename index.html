@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#14532d" id="tc">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -15,30 +15,38 @@
 <style>
 :root{--paper:#eef5ee;--sheet:#fffefb;--ink:#14532d;--text:#1d2a21;--mute:#5f7266;--rule:#c5d9c8;--margin:#e07a1f;--turm:#14532d;--hdt:#f7d56a;--stamp:#b3261e;--ok:#14532d;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0d1a12;--sheet:#15261b;--ink:#7fd9a0;--text:#e6f2e9;--mute:#98b3a0;--rule:#25402f;--margin:#ff9f4a;--turm:#0a2616;--hdt:#f7d56a;--stamp:#ff8a7a;--ok:#7fd9a0;color-scheme:dark}}
+:root[data-c="blue"]{--paper:#eef2fb;--turm:#1e3a8a;--ink:#1e3a8a;--margin:#e0a100;--hdt:#ffe8a3;--ok:#1e3a8a;--rule:#c9d3ee}
+:root[data-c="saffron"]{--paper:#fbf3ea;--turm:#b45309;--ink:#8a3b00;--margin:#2f7d32;--hdt:#fff3d1;--ok:#2f7d32;--rule:#e8d6c0}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--paper:#0d1a12;--sheet:#15261b;--ink:#7fd9a0;--text:#e6f2e9;--mute:#98b3a0;--rule:#25402f;--margin:#ff9f4a;--turm:#0a2616;--hdt:#f7d56a;--stamp:#ff8a7a;--ok:#7fd9a0;color-scheme:dark}
+:root[data-c="blue"]:not([data-theme="light"]){--paper:#0d1226;--sheet:#151d3a;--turm:#0c1a3d;--ink:#9db8ff;--margin:#ffc247;--ok:#9db8ff;--rule:#2b3466}
+:root[data-c="saffron"]:not([data-theme="light"]){--paper:#1a120a;--sheet:#261a10;--turm:#3a1f05;--ink:#ffb067;--margin:#7bd88f;--ok:#7bd88f;--rule:#4a3520}}
+html.big{font-size:118%}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--text);font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;line-height:1.6}
-header{background:var(--turm);color:var(--hdt);padding:18px 16px 14px;border-bottom:4px solid var(--margin)}
-header h1{margin:0;font-family:"Tiro Devanagari Marathi",Georgia,serif;font-size:2rem;font-weight:400;letter-spacing:.5px}
+header{background:var(--turm);color:var(--hdt);padding:16px 16px 12px;border-bottom:4px solid var(--margin)}
+header h1{margin:0;font-family:"Tiro Devanagari Marathi",Georgia,serif;font-size:2rem;font-weight:400}
 header p{margin:0;font-size:.9rem;opacity:.85}
 nav{display:flex;background:var(--sheet);border-bottom:1px solid var(--rule);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-nav button{flex:1;padding:12px 4px;border:0;background:none;font:inherit;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav button{flex:1;padding:11px 2px;border:0;background:none;font:inherit;font-size:.82rem;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--margin)}
 main{max-width:560px;margin:0 auto;padding:14px}
 .sheet{background:var(--sheet);border:1px solid var(--rule);border-left:3px double var(--margin);border-radius:4px;padding:14px 14px 14px 18px;margin-bottom:14px;background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-position:0 8px}
-@media print{body *{visibility:hidden}.slip,.slip *{visibility:visible}.slip{position:absolute;inset:0;border:0;background:#fff;color:#000}}
 .sheet.plain{background-image:none}
 h2{font-family:"Tiro Devanagari Marathi",Georgia,serif;font-weight:400;color:var(--ink);font-size:1.25rem;margin:0 0 6px}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.row{display:flex;gap:10px;align-items:flex-end}.row>*{flex:1;min-width:0}
 label{display:block;font-size:.8rem;color:var(--mute);margin:8px 0 0}
-input{width:100%;padding:6px 2px;border:0;border-bottom:2px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;font-weight:600;border-radius:0}
+input,textarea{width:100%;padding:6px 2px;border:0;border-bottom:2px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;font-weight:600;border-radius:0}
 input:focus{outline:0;border-bottom-color:var(--ink)}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.it{padding-bottom:6px;border-bottom:1px dashed var(--rule);margin-bottom:6px}
+.it:only-child .rm{display:none}
+.rm{flex:0 0 40px;border:0;background:none;color:var(--stamp);font-size:1.2rem;padding:8px}
+.add{border:2px dashed var(--ink);background:none;color:var(--ink);width:100%;padding:8px;font:inherit;font-weight:600;border-radius:6px;margin-top:4px}
 .hint{font-size:.85rem;color:var(--stamp);margin-top:6px}
 .hint button{border:1px solid var(--stamp);background:none;color:var(--stamp);border-radius:12px;padding:0 10px;font:inherit;margin-left:6px}
-.slip{background:var(--sheet);border:1px solid var(--rule);padding:16px;margin-bottom:12px;position:relative;
-  -webkit-mask:radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) 0 0/14px 100% repeat-x;padding-bottom:24px}
-.ln{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dotted var(--rule)}
+.slip{background:var(--sheet);border:1px solid var(--rule);padding:16px 16px 24px;margin-bottom:12px;-webkit-mask:radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) 0 0/14px 100% repeat-x}
+.ln{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--rule)}
 .ln.m{color:var(--stamp)}
 .net{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .net span{font-size:.9rem;color:var(--mute)}
@@ -46,33 +54,48 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .btns{display:flex;gap:8px;margin-bottom:14px}
 .btns button{flex:1;padding:11px 4px;border-radius:6px;font:inherit;font-weight:600;border:2px solid var(--ink);background:var(--sheet);color:var(--ink)}
 .btns .pri{background:var(--ink);color:var(--sheet)}
-.btns .wa{border-color:var(--ok);color:var(--ok)}
+.btns .wa{border-color:#25a244;color:#25a244}
 .item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
 .item:first-child{border-top:0}
 .item small{display:block;color:var(--mute)}
 .item button{border:0;background:none;color:var(--mute);font-size:1.1rem;padding:6px 8px}
+.tap{cursor:pointer}
+.det{background:var(--paper);padding:6px 10px;margin:0 0 6px;font-size:.9rem}
+.det div{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dotted var(--rule)}
 .bal{font-weight:800;color:var(--stamp);white-space:nowrap}.bal.z{color:var(--ok)}
 .tot{display:flex;gap:8px;text-align:center;margin-bottom:14px}
 .tot div{flex:1;background:var(--sheet);border:1px solid var(--rule);padding:8px 2px}
-.tot b{display:block;font-size:1.05rem;color:var(--ink)}.tot span{font-size:.75rem;color:var(--mute)}
+.tot b{display:block;font-size:1rem;color:var(--ink)}.tot span{font-size:.75rem;color:var(--mute)}
 .empty{color:var(--mute);text-align:center;padding:12px 0}
+.sw{display:flex;gap:10px;margin-top:6px}.sw button{flex:1;padding:10px;border:3px solid transparent;border-radius:6px;color:#fff;font:inherit;font-weight:600}
+.sw button[aria-pressed="true"]{border-color:var(--text)}
+.msg{font-size:.85rem;margin-top:6px;color:var(--ok)}
 [hidden]{display:none!important}
+@media print{body *{visibility:hidden}.slip,.slip *{visibility:visible}.slip{position:absolute;inset:0;border:0;background:#fff;color:#000;-webkit-mask:none;mask:none}}
 </style>
 </head>
 <body>
-<header><h1>आडत वही</h1><p>पट्टी · खाते · उचल, सगळा हिशोब एका जागी</p></header>
+<header><h1>आडत वही</h1><p>पट्टी · शेतकरी · खरेदीदार · हिशोब</p></header>
 <nav role="tablist">
   <button role="tab" data-t="p" aria-selected="true">पट्टी</button>
-  <button role="tab" data-t="k" aria-selected="false">शेतकरी खाते</button>
-  <button role="tab" data-t="h" aria-selected="false">जुन्या पट्ट्या</button>
+  <button role="tab" data-t="k" aria-selected="false">शेतकरी</button>
+  <button role="tab" data-t="b" aria-selected="false">खरेदीदार</button>
+  <button role="tab" data-t="h" aria-selected="false">हिशोब</button>
+  <button role="tab" data-t="s" aria-selected="false">सेटिंग</button>
 </nav>
 <main>
-<div id="tp">
+<datalist id="fl"></datalist><datalist id="cl"></datalist><datalist id="bl"></datalist>
+
+<div id="t_p">
+  <section class="sheet">
+    <h2>पट्टी</h2>
+    <div class="row"><div><label for="farmer">शेतकरी</label><input id="farmer" list="fl" autocomplete="off"></div><div><label for="buyer">खरेदीदार (ऐच्छिक)</label><input id="buyer" list="bl" autocomplete="off"></div></div>
+    <div id="hint" class="hint" hidden></div>
+  </section>
   <section class="sheet">
     <h2>माल</h2>
-    <div class="row"><div><label for="farmer">शेतकरी</label><input id="farmer" list="fl" autocomplete="off"><datalist id="fl"></datalist></div><div><label for="crop">माल</label><input id="crop"></div></div>
-    <div id="hint" class="hint" hidden></div>
-    <div class="row"><div><label for="nag">नग / गोणी</label><input id="nag" type="number" inputmode="decimal" min="0"></div><div><label for="qty">वजन (क्विंटल)</label><input id="qty" type="number" inputmode="decimal" min="0"></div><div><label for="rate">भाव ₹/क्विं</label><input id="rate" type="number" inputmode="decimal" min="0"></div></div>
+    <div id="items"></div>
+    <button class="add" id="addItem">+ आणखी माल जोडा</button>
   </section>
   <section class="sheet">
     <h2>कपाती</h2>
@@ -84,7 +107,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   <div class="btns"><button class="pri" id="saveBtn">जतन करा</button><button class="wa" id="waBtn">WhatsApp</button><button id="prBtn">प्रिंट</button></div>
 </div>
 
-<div id="tk" hidden>
+<div id="t_k" hidden>
   <section class="sheet">
     <h2>उचल द्या</h2>
     <div class="row"><div><label for="af">शेतकरी</label><input id="af" list="fl" autocomplete="off"></div><div><label for="aa">रक्कम ₹</label><input id="aa" type="number" inputmode="decimal" min="0"></div></div>
@@ -92,103 +115,210 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <div class="btns" style="margin:12px 0 0"><button class="pri" id="advBtn">उचल नोंदवा</button></div>
   </section>
   <div class="tot" id="ktot"></div>
-  <section class="sheet plain"><h2>शेतकऱ्यांचे खाते</h2><div id="klist"></div></section>
+  <section class="sheet plain"><h2>शेतकऱ्यांचे खाते</h2><p class="empty" style="padding:0;text-align:left;font-size:.85rem">नावावर दाबा, जुने हिशोब दिसतील.</p><div id="klist"></div></section>
 </div>
 
-<div id="th" hidden>
+<div id="t_b" hidden>
+  <section class="sheet">
+    <h2>खरेदीदार हिशोब</h2>
+    <div class="row"><div><label for="bn">खरेदीदार</label><input id="bn" list="bl" autocomplete="off"></div><div><label for="ba">रक्कम ₹</label><input id="ba" type="number" inputmode="decimal" min="0"></div></div>
+    <div class="btns" style="margin:12px 0 0"><button class="pri" id="bSale">उधार विक्री</button><button class="wa" id="bRecv">पैसे मिळाले</button></div>
+  </section>
+  <div class="tot" id="btot"></div>
+  <section class="sheet plain"><h2>येणे बाकी</h2><p class="empty" style="padding:0;text-align:left;font-size:.85rem">पट्टीत खरेदीदार लिहिला तर विक्री आपोआप नोंदते. नावावर दाबा, तपशील दिसेल.</p><div id="blist"></div></section>
+</div>
+
+<div id="t_h" hidden>
+  <section class="sheet plain"><h2>आजचा ताळेबंद</h2><div id="today"></div></section>
   <section class="sheet plain"><h2>जुन्या पट्ट्या</h2><div id="hlist"></div></section>
+</div>
+
+<div id="t_s" hidden>
+  <section class="sheet">
+    <h2>तुमची आडत</h2>
+    <label for="shop">दुकानाचे नाव (पट्टीवर छापले जाईल)</label><input id="shop">
+    <label for="phone">फोन नंबर</label><input id="phone" type="tel" inputmode="tel">
+  </section>
+  <section class="sheet plain">
+    <h2>दिसणे</h2>
+    <label style="display:flex;gap:10px;align-items:center;font-size:1rem;color:var(--text)"><input id="big" type="checkbox" style="width:24px;height:24px"> अक्षरे मोठी करा</label>
+    <label style="margin-top:14px">रंग निवडा</label>
+    <div class="sw"><button data-c="green" style="background:#14532d">हिरवा</button><button data-c="blue" style="background:#1e3a8a">निळा</button><button data-c="saffron" style="background:#b45309">केशरी</button></div>
+  </section>
   <section class="sheet plain">
     <h2>बॅकअप आणि परत आणणे</h2>
-    <p class="empty" style="text-align:left;padding:0 0 8px">पट्ट्या या फोनमध्ये जतन होतात. फोन बदलला किंवा ब्राउझर साफ केला तरी हिशोब जाऊ नये म्हणून बॅकअप ठेवा.</p>
-    <textarea id="bk" rows="4" style="width:100%;border:1px solid var(--rule);background:var(--paper);color:var(--text);font:inherit;font-size:.8rem;padding:6px" placeholder="नवीन फोनवर बॅकअप कोड इथे चिकटवा"></textarea>
-    <div class="btns" style="margin:10px 0 0"><button class="pri" id="bkMake">बॅकअप कोड बनवा</button><button id="bkWa">WhatsApp ला पाठवा</button><button id="bkRes">परत आणा</button></div>
-    <div id="bkMsg" class="hint" style="color:var(--ok)"></div>
+    <p class="empty" style="text-align:left;padding:0 0 8px;font-size:.85rem">नोंदी याच फोनमध्ये जतन होतात. फोन बदलण्याआधी बॅकअप ठेवा.</p>
+    <textarea id="bk" rows="4" style="border:1px solid var(--rule);font-size:.8rem" placeholder="नवीन फोनवर बॅकअप कोड इथे चिकटवा"></textarea>
+    <div class="btns" style="margin:10px 0 0"><button class="pri" id="bkMake">कोड बनवा</button><button id="bkWa">WhatsApp ला पाठवा</button><button id="bkRes">परत आणा</button></div>
+    <div id="bkMsg" class="msg"></div>
   </section>
 </div>
 </main>
 
 <script>
 (function(){
-  var KEY="adatbahi_v1", D={p:[],a:[],r:{}};
-  try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) D=s; }catch(e){}
-  if(!D.p)D.p=[]; if(!D.a)D.a=[]; if(!D.r)D.r={};
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} }
-  var $=function(i){return document.getElementById(i)};
-  var RK=["adat","hamali","tolai","varai"]; RK.forEach(function(k){ if(D.r[k]!==undefined) $(k).value=D.r[k]; });
-  var n=function(id){var v=parseFloat($(id).value);return v>0?v:0};
-  var fmt=function(x){return "₹"+Math.round(x).toLocaleString("en-IN")};
-  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  var key=function(s){return s.trim().toLowerCase()};
+var KEY="adatbahi_v1",D={p:[],a:[],b:[],r:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)D=s}catch(e){}
+D.p=D.p||[];D.a=D.a||[];D.b=D.b||[];D.r=D.r||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var RK=["adat","hamali","tolai","varai"];
+var fmt=function(x){return "₹"+Math.round(x).toLocaleString("en-IN")};
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var key=function(s){return String(s||"").trim().toLowerCase()};
+function today(){var d=new Date();return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()}
+function itemsOf(p){return p.items||[{crop:p.crop,nag:p.nag,q:p.q,r:p.r}]}
+function cropsOf(p){return itemsOf(p).map(function(i){return i.crop}).filter(Boolean).join(", ")||"—"}
+var openF=null,openB=null;
 
-  function bal(name){ var k=key(name),a=0,u=0;
-    D.a.forEach(function(x){ if(key(x.f)===k) a+=x.amt });
-    D.p.forEach(function(x){ if(key(x.farmer)===k) u+=x.u });
-    return a-u; }
-  function farmers(){ var m={}; D.p.forEach(function(x){ if(x.farmer!=="—") m[key(x.farmer)]=x.farmer }); D.a.forEach(function(x){ m[key(x.f)]=x.f }); return Object.keys(m).map(function(k){return m[k]}); }
+/* ---------- माल ओळी ---------- */
+function addItem(){
+  var d=document.createElement("div");d.className="it";
+  d.innerHTML='<div class="row"><div style="flex:3"><label>माल</label><input class="ic" list="cl"></div><button class="rm" aria-label="काढा">✕</button></div><div class="row"><div><label>नग / गोणी</label><input class="in" type="number" inputmode="decimal" min="0"></div><div><label>वजन क्विं</label><input class="iq" type="number" inputmode="decimal" min="0"></div><div><label>भाव ₹/क्विं</label><input class="ir" type="number" inputmode="decimal" min="0"></div></div>';
+  $("items").appendChild(d);
+}
+function readItems(){
+  return Array.prototype.map.call(document.querySelectorAll("#items .it"),function(e){
+    var g=function(c){var v=parseFloat(e.querySelector(c).value);return v>0?v:0};
+    return{crop:e.querySelector(".ic").value.trim(),nag:g(".in"),q:g(".iq"),r:g(".ir")};
+  }).filter(function(i){return i.q||i.r});
+}
+function n(id){var v=parseFloat($(id).value);return v>0?v:0}
+function calc(){
+  var it=readItems(),q=0,g=0,nag=0;
+  it.forEach(function(i){q+=i.q;g+=i.q*i.r;nag+=i.nag});
+  var a=g*n("adat")/100,h=q*n("hamali"),t=q*n("tolai"),v=q*n("varai"),u=n("uchal");
+  return{items:it,nag:nag,q:q,gross:g,a:a,h:h,t:t,v:v,u:u,net:g-a-h-t-v-u};
+}
+/* ---------- पट्टी ---------- */
+function ln(l,v,m){return(v||!m)?'<div class="ln'+(m?' m':'')+'"><span>'+l+'</span><span>'+(m?'− ':'')+fmt(v)+'</span></div>':''}
+function slipHtml(c,f,b,dt){
+  var sh=D.r.shop?'<div style="text-align:center;font-weight:800;font-size:1.15rem">'+esc(D.r.shop)+'</div>'+(D.r.phone?'<div style="text-align:center;color:var(--mute);font-size:.85rem">📞 '+esc(D.r.phone)+'</div>':''):'';
+  return sh+'<h2>पट्टी · '+esc(f||"—")+'</h2><div class="ln"><span>'+(b?'खरेदीदार: '+esc(b):'&nbsp;')+'</span><span>'+(dt||"आज")+'</span></div>'+
+  c.items.map(function(i){return'<div class="ln"><span>'+esc(i.crop||"माल")+(i.nag?' ('+i.nag+' नग)':'')+' '+i.q+' × ₹'+i.r+'</span><span>'+fmt(i.q*i.r)+'</span></div>'}).join("")+
+  (c.items.length>1?ln("एकूण",c.gross,false):"")+ln("आडत",c.a,true)+ln("हमाली",c.h,true)+ln("तोलाई",c.t,true)+ln("वाराई",c.v,true)+ln("उचल / इतर",c.u,true)+
+  '<div class="net"><span>शेतकऱ्याला देय</span><div class="stamp">'+fmt(c.net)+'</div></div>';
+}
+function show(){$("slip").innerHTML=slipHtml(calc(),$("farmer").value.trim(),$("buyer").value.trim());hint()}
+function bal(name){var k=key(name),a=0,u=0;D.a.forEach(function(x){if(key(x.f)===k)a+=x.amt});D.p.forEach(function(x){if(key(x.farmer)===k)u+=x.u});return a-u}
+function hint(){
+  var f=$("farmer").value.trim(),h=$("hint");if(!f){h.hidden=true;return}
+  var b=bal(f);
+  if(b>0){h.hidden=false;h.innerHTML='बाकी उचल '+fmt(b)+'<button id="useB">कपात करा</button>';$("useB").onclick=function(){var g=calc().gross;$("uchal").value=g?Math.min(b,g):b;show()}}else h.hidden=true;
+}
+function text(p){
+  var it=itemsOf(p);
+  return(D.r.shop?"*"+D.r.shop+"*"+(D.r.phone?"\n📞 "+D.r.phone:"")+"\n\n":"")+"*आडत पट्टी*\nतारीख: "+p.date+"\nशेतकरी: "+p.farmer+(p.buyer?"\nखरेदीदार: "+p.buyer:"")+"\n\n"+
+  it.map(function(i){return(i.crop||"माल")+(i.nag?" ("+i.nag+" नग)":"")+": "+i.q+" × ₹"+i.r+" = "+fmt(i.q*i.r)}).join("\n")+"\n\nएकूण: "+fmt(p.gross)+
+  (p.a?"\nआडत: − "+fmt(p.a):"")+(p.h?"\nहमाली: − "+fmt(p.h):"")+(p.t?"\nतोलाई: − "+fmt(p.t):"")+(p.v?"\nवाराई: − "+fmt(p.v):"")+(p.u?"\nउचल/इतर: − "+fmt(p.u):"")+"\n\n*देय रक्कम: "+fmt(p.net)+"*";
+}
+function wa(p){window.open("https://wa.me/?text="+encodeURIComponent(text(p)),"_blank")}
+function cur(){var c=calc();c.farmer=$("farmer").value.trim()||"—";c.buyer=$("buyer").value.trim();c.date=today();c.id=Date.now();c.crop=cropsOf(c);return c}
+function ok(){if(!calc().gross){alert("माल, वजन आणि भाव भरा.");return false}return true}
 
-  function calc(){
-    var q=n("qty"), r=n("rate"), g=q*r, a=g*n("adat")/100, h=q*n("hamali"), t=q*n("tolai"), v=q*n("varai"), u=n("uchal");
-    return {nag:n("nag"),q:q,r:r,gross:g,a:a,h:h,t:t,v:v,u:u,net:g-a-h-t-v-u};
-  }
-  function ln(l,v,m){ return (v||!m)?'<div class="ln'+(m?' m':'')+'"><span>'+l+'</span><span>'+(m?'− ':'')+fmt(v)+'</span></div>':''; }
-  function slipHtml(c,f,cr,dt){
-    return '<h2>पट्टी · '+esc(f||"—")+'</h2><div class="ln"><span>'+esc(cr||"—")+(c.nag?' · '+c.nag+' नग':'')+'</span><span>'+(dt||"आज")+'</span></div>'+
-      ln(c.q+" क्विं × ₹"+c.r,c.gross,false)+ln("आडत",c.a,true)+ln("हमाली",c.h,true)+ln("तोलाई",c.t,true)+ln("वाराई",c.v,true)+ln("उचल / इतर",c.u,true)+
-      '<div class="net"><span>शेतकऱ्याला देय</span><div class="stamp">'+fmt(c.net)+'</div></div>';
-  }
-  function show(){ $("slip").innerHTML=slipHtml(calc(),$("farmer").value.trim(),$("crop").value.trim()); hint(); }
-  function hint(){
-    var f=$("farmer").value.trim(), h=$("hint"); if(!f){h.hidden=true;return;}
-    var b=bal(f); if(b>0){ h.hidden=false; h.innerHTML='बाकी उचल '+fmt(b)+'<button id="useB">कपात करा</button>'; $("useB").onclick=function(){ $("uchal").value=Math.min(b,Math.max(0,calc().gross)||b); show(); }; } else h.hidden=true;
-  }
-  function text(p){
-    return "*आडत पट्टी*\nतारीख: "+p.date+"\nशेतकरी: "+p.farmer+"\nमाल: "+p.crop+(p.nag?" ("+p.nag+" नग)":"")+"\nवजन: "+p.q+" क्विंटल × ₹"+p.r+"\n\nएकूण: "+fmt(p.gross)+
-    (p.a?"\nआडत: − "+fmt(p.a):"")+(p.h?"\nहमाली: − "+fmt(p.h):"")+(p.t?"\nतोलाई: − "+fmt(p.t):"")+(p.v?"\nवाराई: − "+fmt(p.v):"")+(p.u?"\nउचल/इतर: − "+fmt(p.u):"")+"\n\n*देय रक्कम: "+fmt(p.net)+"*";
-  }
-  function cur(){ var c=calc(),d=new Date(); c.farmer=$("farmer").value.trim()||"—"; c.crop=$("crop").value.trim()||"—"; c.date=d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(); c.id=Date.now(); return c; }
-  function wa(p){ window.open("https://wa.me/?text="+encodeURIComponent(text(p)),"_blank"); }
-  function ok(){ if(!calc().gross){ alert("वजन आणि भाव भरा."); return false;} return true; }
+/* ---------- याद्या ---------- */
+function farmers(){var m={};D.p.forEach(function(x){if(x.farmer!=="—")m[key(x.farmer)]=x.farmer});D.a.forEach(function(x){m[key(x.f)]=x.f});return Object.keys(m).map(function(k){return m[k]})}
+function buyers(){var m={};D.p.forEach(function(x){if(x.buyer)m[key(x.buyer)]=x.buyer});D.b.forEach(function(x){m[key(x.n)]=x.n});return Object.keys(m).map(function(k){return m[k]})}
+function bbal(name){var k=key(name),s=0;D.b.forEach(function(x){if(key(x.n)===k)s+=x.t==="s"?x.amt:-x.amt});return s}
+function opts(a){return a.map(function(f){return'<option value="'+esc(f)+'">'}).join("")}
+function lists(){
+  var fs=farmers(),bs=buyers(),cs={};
+  D.p.forEach(function(p){itemsOf(p).forEach(function(i){if(i.crop)cs[i.crop]=1})});
+  $("fl").innerHTML=opts(fs);$("bl").innerHTML=opts(bs);$("cl").innerHTML=opts(Object.keys(cs));
+  /* शेतकरी */
+  var tb=0,ts=0;D.p.forEach(function(x){ts+=x.gross});fs.forEach(function(f){var b=bal(f);if(b>0)tb+=b});
+  $("ktot").innerHTML='<div><b>'+fs.length+'</b><span>शेतकरी</span></div><div><b>'+fmt(ts)+'</b><span>एकूण विक्री</span></div><div><b>'+fmt(tb)+'</b><span>बाकी उचल</span></div>';
+  $("klist").innerHTML=fs.length?fs.map(function(f){
+    var b=bal(f),k=key(f),sales=0,cnt=0;D.p.forEach(function(x){if(key(x.farmer)===k){sales+=x.gross;cnt++}});
+    var d="";
+    if(openF===k){
+      var pp=D.p.filter(function(x){return key(x.farmer)===k}).reverse(),aa=D.a.filter(function(x){return key(x.f)===k}).reverse();
+      d='<div class="det">'+pp.map(function(x){return'<div><span>'+x.date+' · '+esc(cropsOf(x))+'</span><span>देय '+fmt(x.net)+'</span></div>'}).join("")+
+        aa.map(function(x){return'<div><span>'+x.date+' · उचल'+(x.note?' ('+esc(x.note)+')':'')+'</span><span>'+fmt(x.amt)+' <button data-da="'+x.id+'" aria-label="हटवा" style="border:0;background:none;color:var(--stamp)">✕</button></span></div>'}).join("")+(pp.length+aa.length?'':'<div>अजून नोंद नाही</div>')+'</div>';
+    }
+    return'<div class="item tap" data-f="'+esc(k)+'"><div><b>'+esc(f)+'</b><small>'+cnt+' पट्ट्या · विक्री '+fmt(sales)+'</small></div><div class="bal'+(b<=0?' z':'')+'">'+(b>0?'उचल '+fmt(b):'हिशोब पूर्ण')+'</div></div>'+d;
+  }).join(""):'<p class="empty">उचल द्या किंवा पट्टी जतन करा.</p>';
+  /* खरेदीदार */
+  var tr=0,tsale=0;bs.forEach(function(b){var x=bbal(b);if(x>0)tr+=x});D.b.forEach(function(x){if(x.t==="s")tsale+=x.amt});
+  $("btot").innerHTML='<div><b>'+bs.length+'</b><span>खरेदीदार</span></div><div><b>'+fmt(tsale)+'</b><span>एकूण उधार विक्री</span></div><div><b>'+fmt(tr)+'</b><span>येणे बाकी</span></div>';
+  $("blist").innerHTML=bs.length?bs.map(function(b){
+    var k=key(b),x=bbal(b),d="";
+    if(openB===k){d='<div class="det">'+D.b.filter(function(e){return key(e.n)===k}).reverse().map(function(e){return'<div><span>'+e.date+' · '+(e.t==="s"?'विक्री':'पैसे मिळाले')+(e.note?' ('+esc(e.note)+')':'')+'</span><span>'+fmt(e.amt)+' <button data-db="'+e.id+'" aria-label="हटवा" style="border:0;background:none;color:var(--stamp)">✕</button></span></div>'}).join("")+'</div>'}
+    return'<div class="item tap" data-b="'+esc(k)+'"><div><b>'+esc(b)+'</b></div><div class="bal'+(x<=0?' z':'')+'">'+(x>0?'येणे '+fmt(x):'हिशोब पूर्ण')+'</div></div>'+d;
+  }).join(""):'<p class="empty">अजून खरेदीदार नाही.</p>';
+  /* आजचा ताळेबंद */
+  var t=today(),tp=D.p.filter(function(x){return x.date===t}),g=0,ad=0,ot=0,nt=0,uc=0,rc=0;
+  tp.forEach(function(x){g+=x.gross;ad+=x.a;ot+=x.h+x.t+x.v;nt+=x.net});
+  D.a.forEach(function(x){if(x.date===t)uc+=x.amt});D.b.forEach(function(x){if(x.date===t&&x.t==="r")rc+=x.amt});
+  function tl(l,v,c){return'<div class="ln"'+(c?' style="font-weight:800;color:var(--ink)"':'')+'><span>'+l+'</span><span>'+fmt(v)+'</span></div>'}
+  $("today").innerHTML='<div class="ln"><span>आजच्या पट्ट्या</span><span>'+tp.length+'</span></div>'+tl("एकूण विक्री",g)+tl("आडत (तुमची कमाई)",ad,true)+tl("हमाली, तोलाई, वाराई",ot)+tl("शेतकऱ्यांना देय",nt)+tl("आज दिलेली उचल",uc)+tl("खरेदीदारांकडून मिळाले",rc);
+  $("hlist").innerHTML=D.p.length?D.p.slice().reverse().map(function(p){
+    return'<div class="item"><div><b>'+esc(p.farmer)+'</b> · '+esc(cropsOf(p))+'<small>'+p.date+' · देय '+fmt(p.net)+(p.buyer?' · '+esc(p.buyer):'')+'</small></div><div><button data-w="'+p.id+'" aria-label="शेअर">↗</button><button data-d="'+p.id+'" aria-label="हटवा">✕</button></div></div>';
+  }).join(""):'<p class="empty">अजून पट्टी नाही.</p>';
+}
 
-  function lists(){
-    $("fl").innerHTML=farmers().map(function(f){return '<option value="'+esc(f)+'">'}).join("");
-    var fs=farmers(), tb=0, ts=0; D.p.forEach(function(x){ts+=x.gross}); fs.forEach(function(f){ var b=bal(f); if(b>0) tb+=b; });
-    $("ktot").innerHTML='<div><b>'+fs.length+'</b><span>शेतकरी</span></div><div><b>'+fmt(ts)+'</b><span>एकूण विक्री</span></div><div><b>'+fmt(tb)+'</b><span>एकूण बाकी उचल</span></div>';
-    $("klist").innerHTML=fs.length?fs.map(function(f){ var b=bal(f), k=key(f), sales=0, cnt=0;
-      D.p.forEach(function(x){ if(key(x.farmer)===k){ sales+=x.gross; cnt++; } });
-      return '<div class="item"><div><b>'+esc(f)+'</b><small>'+cnt+' पट्ट्या · विक्री '+fmt(sales)+'</small></div><div class="bal'+(b<=0?' z':'')+'">'+(b>0?'उचल '+fmt(b):'हिशोब पूर्ण')+'</div></div>'; }).join(""):'<p class="empty">उचल द्या किंवा पट्टी जतन करा, खाते इथे दिसेल.</p>';
-    var all=D.p.slice().reverse();
-    $("hlist").innerHTML=all.length?all.map(function(p){
-      return '<div class="item"><div><b>'+esc(p.farmer)+'</b> · '+esc(p.crop)+'<small>'+p.date+' · '+p.q+' क्विं · देय '+fmt(p.net)+'</small></div><div><button data-w="'+p.id+'" aria-label="शेअर">↗</button><button data-d="'+p.id+'" aria-label="हटवा">✕</button></div></div>'; }).join(""):'<p class="empty">अजून पट्टी नाही.</p>';
-  }
+/* ---------- सेटिंग ---------- */
+var CT={green:"#14532d",blue:"#1e3a8a",saffron:"#b45309"};
+function prefs(){
+  document.documentElement.classList.toggle("big",!!D.r.big);
+  var c=D.r.c||"green";document.documentElement.setAttribute("data-c",c);$("tc").setAttribute("content",CT[c]);
+  document.querySelectorAll(".sw button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-c")===c)});
+  $("big").checked=!!D.r.big;
+}
+RK.forEach(function(k){if(D.r[k]!==undefined)$(k).value=D.r[k]});
+$("shop").value=D.r.shop||"";$("phone").value=D.r.phone||"";
+$("shop").oninput=$("phone").oninput=function(){D.r.shop=$("shop").value.trim();D.r.phone=$("phone").value.trim();save();show()};
+$("big").onchange=function(){D.r.big=$("big").checked;save();prefs()};
+document.querySelector(".sw").onclick=function(e){var c=e.target.getAttribute("data-c");if(c){D.r.c=c;save();prefs()}};
 
-  document.querySelectorAll("#tp input").forEach(function(i){ i.addEventListener("input",function(){ if(RK.indexOf(i.id)>-1){ D.r[i.id]=i.value; save(); } show(); }); });
-  $("saveBtn").onclick=function(){ if(!ok())return; D.p.push(cur()); save(); ["farmer","crop","nag","qty","rate","uchal"].forEach(function(k){$(k).value=""}); show(); lists(); };
-  $("waBtn").onclick=function(){ if(ok()) wa(cur()); };
-  $("prBtn").onclick=function(){ if(ok()) window.print(); };
-  $("advBtn").onclick=function(){ var f=$("af").value.trim(),a=parseFloat($("aa").value); if(!f||!(a>0)){alert("शेतकरी आणि रक्कम भरा.");return;}
-    var d=new Date(); D.a.push({id:Date.now(),f:f,amt:a,note:$("an").value.trim(),date:d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()}); save(); $("af").value=$("aa").value=$("an").value=""; lists(); };
-  $("hlist").onclick=function(e){ var w=e.target.getAttribute("data-w"),d=e.target.getAttribute("data-d");
-    if(w){ var p=D.p.filter(function(x){return String(x.id)===w})[0]; if(p) wa(p); }
-    if(d&&confirm("ही पट्टी हटवायची?")){ D.p=D.p.filter(function(x){return String(x.id)!==d}); save(); lists(); } };
-  document.querySelectorAll("nav button").forEach(function(b){ b.onclick=function(){
-    document.querySelectorAll("nav button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
-    ["p","k","h"].forEach(function(t){ $("t"+t).hidden=(t!==b.getAttribute("data-t")); }); }; });
-  function msg(t){ $("bkMsg").textContent=t; }
-  function code(){ return "ADATBAHI:"+JSON.stringify(D); }
-  $("bkMake").onclick=function(){ var b=$("bk"); b.value=code(); b.select(); var done=function(){ msg("बॅकअप कोड तयार. तो कॉपी करून सुरक्षित ठेवा."); };
-    try{ navigator.clipboard.writeText(b.value).then(function(){ msg("बॅकअप कोड कॉपी झाला. कुठेतरी सुरक्षित चिकटवून ठेवा."); },done); }catch(e){ done(); } };
-  $("bkWa").onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(code()),"_blank"); };
-  $("bkRes").onclick=function(){
-    var t=$("bk").value.trim(); if(t.indexOf("ADATBAHI:")!==0){ msg("आधी बॅकअप कोड वरच्या खोक्यात चिकटवा."); $("bkMsg").style.color="var(--stamp)"; return; }
-    try{ var X=JSON.parse(t.slice(9)), added=0, ids={};
-      D.p.forEach(function(x){ids["p"+x.id]=1}); D.a.forEach(function(x){ids["a"+x.id]=1});
-      (X.p||[]).forEach(function(x){ if(!ids["p"+x.id]){ D.p.push(x); added++; } });
-      (X.a||[]).forEach(function(x){ if(!ids["a"+x.id]){ D.a.push(x); added++; } });
-      D.p.sort(function(a,b){return a.id-b.id}); save(); lists(); $("bkMsg").style.color="var(--ok)"; msg(added+" नोंदी परत आल्या.");
-    }catch(e){ $("bkMsg").style.color="var(--stamp)"; msg("कोड चुकीचा आहे. पूर्ण कोड चिकटवा."); } };
-  show(); lists();
+/* ---------- क्रिया ---------- */
+$("addItem").onclick=function(){addItem();show()};
+$("items").onclick=function(e){if(e.target.classList.contains("rm")){e.target.closest(".it").remove();show()}};
+$("t_p").addEventListener("input",function(e){if(RK.indexOf(e.target.id)>-1){D.r[e.target.id]=e.target.value;save()}show()});
+$("saveBtn").onclick=function(){
+  if(!ok())return;var p=cur();D.p.push(p);
+  if(p.buyer)D.b.push({id:p.id+1,n:p.buyer,amt:p.gross,t:"s",date:p.date,ref:p.id,note:p.crop});
+  save();["farmer","buyer","uchal"].forEach(function(k){$(k).value=""});$("items").innerHTML="";addItem();show();lists();
+};
+$("waBtn").onclick=function(){if(ok())wa(cur())};
+$("prBtn").onclick=function(){if(ok())window.print()};
+$("advBtn").onclick=function(){var f=$("af").value.trim(),a=parseFloat($("aa").value);if(!f||!(a>0)){alert("शेतकरी आणि रक्कम भरा.");return}
+  D.a.push({id:Date.now(),f:f,amt:a,note:$("an").value.trim(),date:today()});save();$("af").value=$("aa").value=$("an").value="";lists()};
+function bentry(t){var nm=$("bn").value.trim(),a=parseFloat($("ba").value);if(!nm||!(a>0)){alert("खरेदीदार आणि रक्कम भरा.");return}
+  D.b.push({id:Date.now(),n:nm,amt:a,t:t,date:today()});save();$("bn").value=$("ba").value="";lists()}
+$("bSale").onclick=function(){bentry("s")};$("bRecv").onclick=function(){bentry("r")};
+$("klist").onclick=function(e){
+  var da=e.target.getAttribute("data-da");
+  if(da){if(confirm("ही उचल हटवायची?")){D.a=D.a.filter(function(x){return String(x.id)!==da});save();lists()}return}
+  var it=e.target.closest("[data-f]");if(it){var k=it.getAttribute("data-f");openF=openF===k?null:k;lists()}};
+$("blist").onclick=function(e){
+  var db=e.target.getAttribute("data-db");
+  if(db){if(confirm("ही नोंद हटवायची?")){D.b=D.b.filter(function(x){return String(x.id)!==db});save();lists()}return}
+  var it=e.target.closest("[data-b]");if(it){var k=it.getAttribute("data-b");openB=openB===k?null:k;lists()}};
+$("hlist").onclick=function(e){
+  var w=e.target.getAttribute("data-w"),d=e.target.getAttribute("data-d");
+  if(w){var p=D.p.filter(function(x){return String(x.id)===w})[0];if(p)wa(p)}
+  if(d&&confirm("ही पट्टी हटवायची?")){D.p=D.p.filter(function(x){return String(x.id)!==d});D.b=D.b.filter(function(x){return String(x.ref)!==d});save();lists()}};
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("nav button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+  ["p","k","b","h","s"].forEach(function(t){$("t_"+t).hidden=(t!==b.getAttribute("data-t"))});window.scrollTo(0,0)}});
+
+/* ---------- बॅकअप ---------- */
+function msg(t,bad){$("bkMsg").style.color=bad?"var(--stamp)":"var(--ok)";$("bkMsg").textContent=t}
+function code(){return"ADATBAHI:"+JSON.stringify(D)}
+$("bkMake").onclick=function(){var b=$("bk");b.value=code();b.select();
+  try{navigator.clipboard.writeText(b.value).then(function(){msg("बॅकअप कोड कॉपी झाला. सुरक्षित ठेवा.")},function(){msg("कोड तयार. तो कॉपी करून ठेवा.")})}catch(e){msg("कोड तयार. तो कॉपी करून ठेवा.")}};
+$("bkWa").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(code()),"_blank")};
+$("bkRes").onclick=function(){
+  var t=$("bk").value.trim();if(t.indexOf("ADATBAHI:")!==0){msg("आधी बॅकअप कोड वरच्या खोक्यात चिकटवा.",1);return}
+  try{var X=JSON.parse(t.slice(9)),add=0,ids={};
+    ["p","a","b"].forEach(function(k){D[k].forEach(function(x){ids[k+x.id]=1});(X[k]||[]).forEach(function(x){if(!ids[k+x.id]){D[k].push(x);add++}})});
+    D.p.sort(function(a,b){return a.id-b.id});save();lists();msg(add+" नोंदी परत आल्या.")
+  }catch(e){msg("कोड चुकीचा आहे. पूर्ण कोड चिकटवा.",1)}};
+
+addItem();prefs();show();lists();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 })();
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
 </body>
 </html>
